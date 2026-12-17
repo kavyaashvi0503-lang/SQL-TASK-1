@@ -80,4 +80,48 @@ SELECT Department, AVG(Marks) AS Avg FROM Students
 GROUP BY Department
 HAVING AVG(Marks) > 80;
 
+INSERT INTO Students VALUES
+(101, 'Arun', 18, 'CSE', 85),
+(102, 'Priya', 19, 'ECE', 92),
+(103, 'Kavin', 18, 'IT', 76),
+(104, 'Divya', 20, 'CSE', 88),
+(105, 'Ravi', 19, 'ECE', 92);
+SELECT * FROM Students;
+SELECT COUNT(DISTINCT Age) AS Age FROM Students;
+SELECT Name,Department,Marks FROM Students ORDER BY Marks DESC 
+LIMIT 2;
+SELECT Department,Age,COUNT(*) AS Total FROM Students
+GROUP BY Department,Age;
+SELECT Department ,COUNT(*) AS Total ,
+SUM(MARKS) AS Sum FROM Students
+GROUP BY Department
+HAVING COUNT(*)>=2 AND SUM(Marks)>170;
+SELECT AVG(Marks) AS Avg FROM Students WHERE Department IN ('CSE','ECE'); 
+SELECT Department ,SUM(Marks) AS Sum FROM Students 
+WHERE Marks >= 85
+GROUP BY Department;
+SELECT Department ,AVG(Marks) AS Avg FROM Students 
+GROUP BY Department
+ORDER BY AVG(Marks) DESC
+LIMIT 1;
+CREATE TABLE Cources(
+CourseID INT PRIMARY KEY,
+CourseName VARCHAR(50)
+);
+INSERT INTO Cources VALUES
+(201,'CSE'),
+(202,'ECE');
+SELECT * FROM Cources;
+
+CREATE TABLE StudentCources(
+EntryID INT PRIMARY KEY,
+RollNo INT,
+CourseID INT,
+FOREIGN KEY(RollNo) REFERENCES Students(RollNo),
+FOREIGN KEY(CourseID) REFERENCES Cources(CourseID)
+);
+
+
+
+
 
